@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quantum Apocalypse: The Last Timeline — A PQC awareness strategy game where you defend the KGRN network against quantum-era threats from The Clockbreakers.">
+  <title>Quantum Apocalypse: The Last Timeline | PQC Awareness Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Particles -->
+  <div id="bg-particles"></div>
+
+  <!-- Title Screen -->
+  <div id="title-screen" class="active">
+    <div class="title-content">
+      <div class="title-eyebrow">Project TimeLock-Q // Platinum Flag Challenge</div>
+      <h1 class="title-main">Quantum Apocalypse</h1>
+      <div class="title-subtitle">The Last Timeline</div>
+      <p class="title-description">
+        The year is 2026. The Clockbreakers have arrived from 2065 with Titan-Class Quantum Engines 
+        capable of breaking all classical cryptography. As the KGRN Security Architect, you must 
+        migrate the network to post-quantum cryptography before they harvest enough data to alter the timeline.
+      </p>
+      <button id="start-game-btn" class="btn-primary btn-glow">ENTER THE TIMELINE</button>
+      <div class="title-team">Team: <span>Zero Latency</span></div>
+    </div>
+  </div>
+
+  <!-- Game Wrapper -->
+  <div id="game-wrapper">
+
+    <!-- HUD -->
+    <header id="hud">
+      <div class="hud-logo">
+        <span class="hud-logo-icon">🛡️</span>
+        <span class="hud-logo-text">KGRN Defense</span>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="hud-metric">
+          <span class="hud-metric-label">Timeline</span>
+          <span class="hud-metric-value" id="hud-timeline">100%</span>
+          <div class="hud-bar-container">
+            <div class="hud-bar" id="hud-timeline-bar" style="width:100%; background:#00ff88"></div>
+          </div>
+        </div>
+
+        <div class="hud-metric">
+          <span class="hud-metric-label">Budget</span>
+          <span class="hud-metric-value" id="hud-budget">$55M</span>
+        </div>
+
+        <div class="hud-metric">
+          <span class="hud-metric-label">Uptime</span>
+          <span class="hud-metric-value" id="hud-uptime">100%</span>
+          <div class="hud-bar-container">
+            <div class="hud-bar" id="hud-uptime-bar" style="width:100%; background:#00ff88"></div>
+          </div>
+        </div>
+
+        <div class="hud-metric">
+          <span class="hud-metric-label">HNDL Exposure</span>
+          <span class="hud-metric-value" id="hud-exposure">0%</span>
+          <div class="hud-bar-container">
+            <div class="hud-bar" id="hud-exposure-bar" style="width:0%; background:#ff2d6a"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-status">
+        <div id="hud-act">Act 1: Discovery</div>
+        <div id="hud-phase">Threat Assessment</div>
+        <button id="btn-glossary" class="btn-secondary" style="margin-top: 8px; font-size: 10px; padding: 6px 12px; width: 100%;">📚 BUZZWORD GLOSSARY</button>
+      </div>
+    </header>
+
+    <!-- Game Area -->
+    <main id="game-area">
+      <canvas id="network-canvas"></canvas>
+
+      <!-- Network Legend -->
+      <div id="network-legend">
+        <div class="legend-title">Node Status</div>
+        <div class="legend-items">
+          <div class="legend-item"><div class="legend-dot vulnerable"></div> Vulnerable (Legacy Crypto)</div>
+          <div class="legend-item"><div class="legend-dot partial"></div> Partial (Hybrid Deployed)</div>
+          <div class="legend-item"><div class="legend-dot secured"></div> Secured (PQC Active)</div>
+        </div>
+      </div>
+
+      <!-- Node Status Panel -->
+      <div id="network-info">
+        <div class="info-panel-title">KGRN Node Status</div>
+        <div class="info-nodes-list" id="info-nodes-list">
+          <div class="info-node-row">
+            <span class="info-node-name">HQ Citadel</span>
+            <span class="info-node-status status-vulnerable" data-node="hq">VULNERABLE</span>
+          </div>
+          <div class="info-node-row">
+            <span class="info-node-name">Aurora Research</span>
+            <span class="info-node-status status-vulnerable" data-node="aurora">VULNERABLE</span>
+          </div>
+          <div class="info-node-row">
+            <span class="info-node-name">Meridian Lab</span>
+            <span class="info-node-status status-vulnerable" data-node="meridian">VULNERABLE</span>
+          </div>
+          <div class="info-node-row">
+            <span class="info-node-name">Helix Island</span>
+            <span class="info-node-status status-vulnerable" data-node="helix">VULNERABLE</span>
+          </div>
+          <div class="info-node-row">
+            <span class="info-node-name">Horizon Defense</span>
+            <span class="info-node-status status-vulnerable" data-node="horizon">VULNERABLE</span>
+          </div>
+          <div class="info-node-row">
+            <span class="info-node-name">Stormline Mobile</span>
+            <span class="info-node-status status-vulnerable" data-node="stormline">VULNERABLE</span>
+          </div>
+          <div class="info-node-row">
+            <span class="info-node-name">Cloud (AWS/Azure)</span>
+            <span class="info-node-status status-vulnerable" data-node="cloud">VULNERABLE</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="event-container"></div>
+    </main>
+
+  </div>
+
+  <!-- Glossary Modal -->
+  <div id="glossary-modal" class="glossary-overlay" style="display: none;">
+    <div class="glossary-card">
+      <div class="event-header">
+        <div class="event-label" style="color:var(--cyan)">📚 BUZZWORD BREAKDOWN</div>
+        <div class="event-subtitle">The Beginner's Glossary for Q2</div>
+        <button id="btn-close-glossary" class="btn-close-glossary">✕</button>
+      </div>
+      <div class="glossary-body">
+        <p class="glossary-intro">To understand why this network is failing, you need to understand how digital locks work and why quantum computers break them.</p>
+
+        <div class="glossary-term">
+          <div class="term-name">Public-Key Cryptography (RSA &amp; ECC)</div>
+          <div class="term-def">This is the math that currently secures the internet. It works on the idea of a "public lock" and a "private key." The math is based on problems that are incredibly hard for normal computers to solve (like factoring massive prime numbers). RSA and ECC (Elliptic-Curve Cryptography) are the two most common types.</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">Diffie-Hellman (DH) / Key Exchange</div>
+          <div class="term-def">Imagine two people on opposite sides of a crowded room who want to share a secret color, but they have to shout instructions to mix it. Diffie-Hellman is a mathematical trick that allows two computers to publicly share numbers, do a little math, and independently arrive at the exact same secret password (key) without ever sending the password itself over the internet.</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">Shor's Algorithm &amp; Quantum Computers</div>
+          <div class="term-def">A normal computer guesses passwords one by one. A quantum computer (referred to as "Titan-Class Quantum Engines" in the story) can run a specific math formula called Shor's Algorithm. This algorithm easily solves the prime number math that RSA, ECC, and Diffie-Hellman rely on. In short: <strong>Quantum computers turn the internet's strongest locks into wet paper.</strong></div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">Harvest-Now-Decrypt-Later (HNDL)</div>
+          <div class="term-def">The scariest real-world threat right now. Hackers know they don't have quantum computers yet. So, they sit on the internet and download terabytes of encrypted corporate or government data. It looks like gibberish to them right now. They put it on a hard drive and wait 10 years until they do have a quantum computer, and then they unlock all your old secrets.</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">TLS (Transport Layer Security)</div>
+          <div class="term-def">When you see "https://" or the little padlock in your web browser, that is TLS. It is the standard protocol for creating a secure, encrypted connection between a user and a server (like AWS or Azure).</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">PQC (Post-Quantum Cryptography)</div>
+          <div class="term-def">This is the "fix." PQC refers to newly invented mathematical algorithms (currently being finalized by a real-world agency called NIST) that are so complex that even a quantum computer cannot solve them. Upgrading to PQC means swapping out the old RSA/ECC math for this new math.</div>
+        </div>
+
+        <div class="glossary-term" style="background: rgba(255,45,106,0.05); border: 1px solid rgba(255,45,106,0.2);">
+          <div class="term-name" style="color: #ff2d6a;">Key Exchange vs. Signatures (Why we prioritize HNDL)</div>
+          <div class="term-def">
+            <ul style="margin: 0; padding-left: 20px;">
+              <li style="margin-bottom: 8px;"><strong>Key Exchange hides the data.</strong> If this is broken later, your past secrets are revealed. (High priority).</li>
+              <li><strong>Signatures/Certificates prove identity</strong> (like a digital ID card). If a quantum computer breaks this later, it doesn't matter, because that session happened in the past. To do damage, a hacker would have to fake your ID live, right now, which they can't do yet. (Lower priority).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin: 32px 0 24px; border-top: 1px solid rgba(0, 240, 255, 0.2); padding-top: 24px;">
+          <div class="term-name" style="font-size: 14px; text-align: center;">Advanced Networking &amp; PQC Standards</div>
+          <p class="glossary-intro" style="border: none; padding: 0; margin-top: 8px; text-align: center;">Terms covering the 2015-era baseline and the 2026 PQC migration.</p>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">MPLS &amp; IPSec VPN</div>
+          <div class="term-def"><strong>MPLS</strong> is the traditional routing technology used to connect remote sites. Because it runs over untrusted provider networks, KGRN uses <strong>IPSec VPN</strong> tunnels to encrypt the data.</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">Cisco ISE (Identity Services Engine)</div>
+          <div class="term-def">The central security "brain" at HQ. It strictly authenticates every device trying to connect to the internal network using <strong>802.1X</strong> and <strong>RADIUS</strong> protocols.</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">MACsec (Layer 2 Encryption)</div>
+          <div class="term-def">Point-to-point hardware encryption used inside the HQ campus. It protects internal traffic from physical wiretapping or rogue devices being plugged into a wall jack.</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">Cisco SD-WAN</div>
+          <div class="term-def">A software-defined, automated framework that replaces traditional WANs. It allows for central management and rapid deployment of hybrid cryptography across all sites.</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">ML-KEM (FIPS 203)</div>
+          <div class="term-def">The new NIST-approved post-quantum algorithm for <strong>Key Encapsulation</strong> (hiding data in transit). Deployed in a "Hybrid" setup alongside classical math to stop HNDL attacks.</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">ML-DSA (FIPS 204)</div>
+          <div class="term-def">The new NIST-approved post-quantum algorithm for <strong>Digital Signatures</strong> (proving identity). Used to secure certificates and device SSH host keys.</div>
+        </div>
+
+        <div class="glossary-term">
+          <div class="term-name">Dual-Stack Certificate Authority</div>
+          <div class="term-def">An upgraded CA that issues both legacy RSA certificates (for old 2015 devices) and new ML-DSA signatures (for upgraded devices) simultaneously, ensuring zero downtime.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters: data → network → events → game) -->
+  <script src="js/data.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/game.js"></script>
+
+</body>
+</html>
