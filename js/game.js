@@ -123,10 +123,10 @@ class QuantumApocalypseGame {
     const decision = act.decisions[decIndex];
 
     this.events.showDecision(decision, this.state.budget, (optionIndex, option) => {
-      // Apply effects
+      // Apply effects and clamp to 100 max
       this.state.budget -= option.cost;
-      this.state.timeline += option.effects.timeline;
-      this.state.uptime += option.effects.uptime;
+      this.state.timeline = Math.min(100, this.state.timeline + option.effects.timeline);
+      this.state.uptime = Math.min(100, this.state.uptime + option.effects.uptime);
       this.state.hndlDefense += option.effects.hndlReduction;
 
       // Record decision
